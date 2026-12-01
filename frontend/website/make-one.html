@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make one · Riverside Gadgets</title>
+<meta name="description" content="Build something that's yours: pick a gadget, shape it, finish it, add features and name it. The preview changes with every choice.">
+<meta name="theme-color" content="#051216">
+<meta name="rg-support-url" content="http://localhost:8501">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=7">
+<link rel="stylesheet" href="assets/css/make.css?v=7">
+<script>
+  try { if (sessionStorage.getItem("rg-enter")) document.documentElement.classList.add("is-entering"); } catch (e) {}
+  setTimeout(function () { document.documentElement.classList.remove("is-entering"); }, 2500);
+</script>
+<script defer crossorigin="anonymous" src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="assets/js/gadgets.js?v=7"></script>
+<script defer src="assets/js/core.js?v=7"></script>
+<script defer src="assets/js/make.js?v=7"></script>
+</head>
+<body class="page-make">
+<a class="skip" href="#controls">Skip to the controls</a>
+
+<div class="curtain" hidden aria-hidden="true">
+  <svg class="curtain-mark" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" stroke="#FF7A2F" stroke-width="2"/><path d="M7 19c4-4 8-4 13 0s9 4 13 0" stroke="#3FD0C6" stroke-width="2.6" stroke-linecap="round"/><path d="M8 26c4-4 8-4 12 0s8 4 12 0" stroke="#E8F1EE" stroke-width="2.6" stroke-linecap="round"/></svg>
+</div>
+
+<header class="nav nav-studio is-scrolled" data-nav>
+  <a class="brand" href="index.html" data-transition aria-label="Riverside Gadgets home">
+    <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="18" stroke="#FF7A2F" stroke-width="2"/><path class="bm-wave" d="M7 19c4-4 8-4 13 0s9 4 13 0" stroke="#3FD0C6" stroke-width="2.6" stroke-linecap="round"/><path d="M8 26c4-4 8-4 12 0s8 4 12 0" stroke="#E8F1EE" stroke-width="2.6" stroke-linecap="round"/></svg>
+    <span class="brand-name">Riverside<small>Make one</small></span>
+  </a>
+  <a class="btn btn-ghost nav-back magnetic" href="index.html" data-transition><span class="btn-label"><svg class="btn-arrow back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back to the river</span></a>
+</header>
+
+<main id="main" class="studio">
+  <!-- ============ STAGE ============ -->
+  <section class="stage" aria-label="Live preview">
+    <div class="stage-floor" aria-hidden="true">
+      <span class="caustic c1"></span><span class="caustic c2"></span>
+      <span class="floor-ring"></span><span class="floor-ring r2"></span><span class="floor-ring r3"></span>
+    </div>
+    <div class="burst" aria-hidden="true"></div>
+    <div class="stage-title" aria-hidden="true">
+      <p class="stage-step mono"><span id="stage-num">01</span> / 06</p>
+      <p class="stage-name" id="stage-name">Current</p>
+    </div>
+    <div class="stage-gadget" id="stage" tabindex="0" role="group" aria-roledescription="preview" aria-label="Preview of your gadget" aria-describedby="stage-help"></div>
+    <p class="stage-hint mono" id="stage-help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>Drag, or focus it and use the arrow keys, to turn it</p>
+    <p class="stage-spec mono" id="spec" aria-live="polite"></p>
+  </section>
+
+  <!-- ============ CONTROLS ============ -->
+  <section class="panel" id="controls" aria-label="Make one">
+    <div class="panel-head">
+      <div>
+        <p class="kicker">Make one</p>
+        <h1 class="panel-title">Build something that's yours.</h1>
+      </div>
+      <p class="price"><span class="mono">Demo price</span><b id="price" data-value="89">RM89</b></p>
+    </div>
+
+    <nav class="progress" aria-label="Steps">
+      <span class="progress-line" aria-hidden="true"><span class="progress-fill" id="progress-fill"></span></span>
+      <ol>
+        <li><button type="button" class="prog" data-go="0" aria-current="step"><span class="prog-dot" aria-hidden="true"></span><span class="prog-label">Type</span></button></li>
+        <li><button type="button" class="prog" data-go="1"><span class="prog-dot" aria-hidden="true"></span><span class="prog-label">Style</span></button></li>
+        <li><button type="button" class="prog" data-go="2"><span class="prog-dot" aria-hidden="true"></span><span class="prog-label">Finish</span></button></li>
+        <li><button type="button" class="prog" data-go="3"><span class="prog-dot" aria-hidden="true"></span><span class="prog-label">Features</span></button></li>
+        <li><button type="button" class="prog" data-go="4"><span class="prog-dot" aria-hidden="true"></span><span class="prog-label">Name</span></button></li>
+        <li><button type="button" class="prog" data-go="5"><span class="prog-dot" aria-hidden="true"></span><span class="prog-label">Make</span></button></li>
+      </ol>
+    </nav>
+
+    <form class="steps" id="steps" novalidate>
+      <!-- 1. Type -->
+      <fieldset class="step" data-step="0">
+        <legend class="step-title"><span class="mono">Step 1</span>Choose what to make</legend>
+        <div class="tiles tiles-type" id="type-tiles"></div>
+      </fieldset>
+
+      <!-- 2. Style -->
+      <fieldset class="step" data-step="1" hidden>
+        <legend class="step-title"><span class="mono">Step 2</span>Pick a shape</legend>
+        <div class="tiles tiles-style">
+          <label class="tile"><input type="radio" name="shape" value="pebble"><span class="tile-body"><svg class="shape" viewBox="0 0 80 50" aria-hidden="true"><rect x="6" y="10" width="68" height="30" rx="15"/></svg><b>Pebble</b><span>Soft, round edges</span></span></label>
+          <label class="tile"><input type="radio" name="shape" value="slate"><span class="tile-body"><svg class="shape" viewBox="0 0 80 50" aria-hidden="true"><rect x="6" y="10" width="68" height="30" rx="2"/></svg><b>Slate</b><span>Crisp corners</span></span></label>
+          <label class="tile"><input type="radio" name="shape" value="reed"><span class="tile-body"><svg class="shape" viewBox="0 0 80 50" aria-hidden="true"><rect x="4" y="16" width="72" height="18" rx="6"/></svg><b>Reed</b><span>Slim and light</span></span></label>
+        </div>
+      </fieldset>
+
+      <!-- 3. Finish -->
+      <fieldset class="step" data-step="2" hidden>
+        <legend class="step-title"><span class="mono">Step 3</span>Colour and material</legend>
+        <p class="group-label" id="color-label">Colour: <b id="color-name">Delta teal</b></p>
+        <div class="swatches" role="radiogroup" aria-labelledby="color-label" id="swatches"></div>
+        <p class="group-label" id="material-label">Material: <b id="material-name">Matte</b></p>
+        <div class="tiles tiles-material" role="radiogroup" aria-labelledby="material-label" id="materials"></div>
+      </fieldset>
+
+      <!-- 4. Features -->
+      <fieldset class="step" data-step="3" hidden>
+        <legend class="step-title"><span class="mono">Step 4</span>Add features</legend>
+        <div class="features" id="features"></div>
+      </fieldset>
+
+      <!-- 5. Name -->
+      <fieldset class="step" data-step="4" hidden>
+        <legend class="step-title"><span class="mono">Step 5</span>Name it</legend>
+        <label class="field">
+          <span class="field-label">Engraving, up to 12 characters (optional)</span>
+          <input type="text" id="name" name="engraving" maxlength="12" autocomplete="off" spellcheck="false" placeholder="e.g. MEI'S DESK">
+          <span class="field-count mono" id="name-count">0 / 12</span>
+        </label>
+        <p class="field-note">It appears on the preview as you type. Letters, numbers and spaces work best.</p>
+      </fieldset>
+
+      <!-- 6. Make -->
+      <fieldset class="step" data-step="5" hidden>
+        <legend class="step-title"><span class="mono">Step 6</span>Check it, then make it</legend>
+        <dl class="summary" id="summary"></dl>
+        <button type="button" class="btn btn-xl make-btn magnetic" id="make-btn" data-pull="0.25"><span class="btn-label">Make one <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+        <p class="field-note">Demo only: no order is placed and nothing is charged.</p>
+      </fieldset>
+    </form>
+
+    <div class="panel-nav">
+      <button type="button" class="btn btn-ghost" id="back">Back</button>
+      <button type="button" class="btn magnetic" id="next" data-pull="0.2"><span class="btn-label"><span id="next-label">Next: Style</span><svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+    </div>
+  </section>
+</main>
+
+<!-- ============ MADE (confirmation) ============ -->
+<dialog class="made" id="made" aria-labelledby="made-title">
+  <div class="made-inner">
+    <p class="kicker">Build <span id="made-code">RG-0000</span></p>
+    <h2 class="made-title" id="made-title" data-split>Made.</h2>
+    <p class="made-desc" id="made-desc"></p>
+    <p class="made-price"><span class="mono">Demo price</span><b id="made-price">RM89</b></p>
+    <div class="made-actions">
+      <button type="button" class="btn magnetic" id="again"><span class="btn-label">Make another</span></button>
+      <a class="btn btn-ghost" href="index.html" data-transition><span class="btn-label">Back to the river</span></a>
+    </div>
+    <p class="field-note">This is a demo build: nothing was ordered or charged. Questions about a real order? <a data-support href="http://localhost:8501">Open the support desk</a>.</p>
+  </div>
+</dialog>
+</body>
+</html>

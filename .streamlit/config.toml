@@ -1,0 +1,32 @@
+# Riverside theme for the support desk (matches the "Riverside Gadgets Support" design canvas).
+# This file sits next to app.py, so Streamlit uses it whichever folder you start the app from.
+
+[theme]
+base = "light"
+primaryColor = "#0E7C86"            # river teal: white button text stays readable (4.9:1)
+backgroundColor = "#F2F6F4"         # morning mist
+secondaryBackgroundColor = "#E3EEEC"
+textColor = "#0B2530"               # deep river
+linkColor = "#0B5E66"
+borderColor = "#B9CDCB"
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+headingFont = "'Space Grotesk':https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap"
+baseRadius = "12px"
+buttonRadius = "full"
+redColor = "#B42318"
+orangeColor = "#C2620B"
+greenColor = "#1F7A3F"
+blueColor = "#0E7C86"
+showSidebarBorder = false
+chartCategoricalColors = ["#0E7C86", "#E2873B", "#4F7A4A", "#1D5FA8", "#B4532A", "#5FB3B3", "#7A5230"]
+
+# The sidebar is the river at dusk, like the hero.
+[theme.sidebar]
+backgroundColor = "#0B2530"
+secondaryBackgroundColor = "#12394A"
+textColor = "#F2F6F4"
+borderColor = "#2A5563"
+primaryColor = "#0E7C86"
+linkColor = "#9FD3D0"
+codeBackgroundColor = "#12394A"
+codeTextColor = "#F2F6F4"
