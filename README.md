@@ -138,13 +138,17 @@ python backend/manage.py make-cert
 python backend/manage.py seed
 ```
 
-8. Start the app:
+8. Start the website and the support desk together:
 
 ```
 python server.py
 ```
 
-Open **https://localhost:8501**. The browser warns once because the certificate is self-signed; choose to continue.
+The website opens at **https://localhost:8000**. Its "Open the support desk" buttons go to the support desk at
+**https://localhost:8501**, which starts at the same time. The browser warns once for each address because the
+certificate is self-signed; choose to continue. Press `Ctrl+C` to stop both.
+
+Other options: `python server.py --app-port 8502 --site-port 8001` (other ports), `--no-browser` (do not open a tab).
 
 To add a real staff account later: `python backend/manage.py add-staff`.
 To delete data past its keeping time: `python backend/manage.py purge`.
@@ -234,7 +238,8 @@ Test data only.
 | `Set LLM_PROVIDER, LLM_MODEL in .env` | Fill both in `.env` |
 | A model error mentioning `temperature` | Leave `LLM_TEMPERATURE` empty: some models accept only their default |
 | Browser says the connection is not private | Expected with the self-signed certificate; continue to the site |
-| `Port 8501 is already in use` | Stop the other app, or start on another port: `python server.py 8502` |
+| `Port 8501 is not available` | Stop the other app, or start on another port: `python server.py --app-port 8502` |
+| `Port 8000 is already in use` | Stop the other program, or use `python server.py --site-port 8001` |
 | `Too many wrong attempts` | The e-mail is locked for 15 minutes after 5 wrong passwords; wait, or use Forgot password |
 
 ## License
@@ -243,7 +248,7 @@ Test data only.
 
 **Credits**
 - `backend/redaction.py` and the `evaluation/` folder were provided by the course and are used unchanged.
-- The optional marketing site in `frontend/website/` loads [GSAP](https://gsap.com) (free GreenSock standard
+- The website in `frontend/website/` loads [GSAP](https://gsap.com) (free GreenSock standard
   license), [Lenis](https://github.com/darkroomengineering/lenis) (MIT) and Google Fonts (Unbounded, Instrument
   Sans, JetBrains Mono; SIL Open Font License) from public CDNs.
 - All orders, names and e-mail addresses in `backend/data/` are fictional test data.

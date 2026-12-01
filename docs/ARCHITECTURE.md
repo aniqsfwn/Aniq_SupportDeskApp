@@ -20,13 +20,13 @@ flowchart LR
 
 | Path | What it does |
 |---|---|
-| `server.py` | Starts the app; uses HTTPS when `certs/` has a certificate |
+| `server.py` | Starts the website (port 8000) and the Streamlit support desk (port 8501) together; HTTPS when `certs/` has a certificate |
 | `frontend/app.py` | Page setup, the shared log-in screen, routing by role, idle log-out |
 | `frontend/customer_screen.py` | Customer chat and the list of their requests |
 | `frontend/staff_screen.py` | Staff work page: Dashboard, Pending approval, Try a ticket |
 | `frontend/words.py` | Text shown on screen |
 | `frontend/theme.py` | Animated riverside look (CSS and SVG) |
-| `frontend/website/` | Optional static marketing site with the Make One configurator |
+| `frontend/website/` | Shop website with the Make One configurator; links to the support desk |
 | `backend/desk.py` | Runs a request: checks, agent, then chat reply, e-mail, or wait for staff; staff decisions |
 | `backend/graph.py` | The LangGraph agent |
 | `backend/harness.py` | Input checks, prompt-injection check, retries, token and cost counting |
